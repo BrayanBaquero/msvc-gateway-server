@@ -1,6 +1,23 @@
 spring:
   application:
     name: msvc-gateway-server
+  cloud:
+    gateway:
+      server:
+        web-flux:
+          routes:
+            - id: msvc-products
+              uri: lb://msvc-products
+              predicates:
+                - Path=/api/products/**
+              filters:
+                - StripPrefix=2
+            - id: msvc-items
+              uri: lb://msvc-items
+              predicates:
+                - Path=/api/items/**
+              filters:
+                - StripPrefix=2
 server:
   port: 8090
 eureka:
