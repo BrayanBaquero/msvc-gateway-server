@@ -1,4 +1,4 @@
-package com.springcloud.app.msvc_gateway_server;
+package com.springcloud.app.gateway.msvc_gateway_server;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
