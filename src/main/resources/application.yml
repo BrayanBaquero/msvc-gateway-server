@@ -25,6 +25,10 @@ spring:
                 - Path=/api/items/**
               filters:
                 - StripPrefix=2
+                - AddRequestHeader=token-request, asdsas
+                - AddResponseHeader=token-response,122331
+                - AddRequestParameter=name, SpringBoot
+                - SetResponseHeader=Content-Type, text/plain
 server:
   port: 8090
 eureka:
