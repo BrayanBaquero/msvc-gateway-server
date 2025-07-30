@@ -12,6 +12,13 @@ spring:
                 - Path=/api/products/**
               filters:
                 - StripPrefix=2
+                - EjemploCookie=Hola mensaje personalizado para producto, user, unValor
+#                - SampleCookie=Hola mensaje personalizado para producto, user, unValor
+#                - name: SampleCookie
+#                  args:
+#                    message: Hola, mensaje personalizado para producto
+#                    name: user
+#                    value: unValor
             - id: msvc-items
               uri: lb://msvc-items
               predicates:

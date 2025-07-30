@@ -38,7 +38,7 @@ public class SampleGlobalFilter implements GlobalFilter, Ordered {
 
 
             newExchange.getResponse().getCookies().add("color", ResponseCookie.from("color","red").build());
-            newExchange.getResponse().getHeaders().setContentType(MediaType.TEXT_PLAIN);
+           // newExchange.getResponse().getHeaders().setContentType(MediaType.TEXT_PLAIN);
         }));
     }
 
