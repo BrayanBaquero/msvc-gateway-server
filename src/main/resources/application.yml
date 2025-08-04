@@ -1,3 +1,24 @@
+resilience4j:
+  circuitbreaker:
+    configs:
+      defecto:
+        sliding-window-size: 6
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 20s
+        permitted-number-of-calls-in-half-open-state: 4
+        slow-call-duration-threshold: 3s
+        slow-call-rate-threshold: 50
+    instances:
+      products:
+        base-config: defecto
+  timelimiter:
+    configs:
+      defecto:
+        timeout-duration: 3s
+    instances:
+      products:
+        base-config: defecto
+
 spring:
   application:
     name: msvc-gateway-server
@@ -16,6 +37,12 @@ spring:
               #  - Cookie=color, azul
               #  - Header=Content-Type, application/json
               filters:
+              #  - CircuitBreaker=products
+                - name: CircuitBreaker
+                  args:
+                    name: products
+                    statusCodes: 500
+                    fallbackUri: forward:/api/items/5
                 - StripPrefix=2
                 - EjemploCookie=Hola mensaje personalizado para producto, user, unValor
 #                - SampleCookie=Hola mensaje personalizado para producto, user, unValor
@@ -33,10 +60,11 @@ spring:
                 - AddRequestHeader=token-request, asdsas
                 - AddResponseHeader=token-response,122331
                 - AddRequestParameter=name, SpringBoot
-                - SetResponseHeader=Content-Type, text/plain
+              #  - SetResponseHeader=Content-Type, text/plain
 server:
   port: 8090
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+
